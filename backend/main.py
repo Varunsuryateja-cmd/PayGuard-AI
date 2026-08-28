@@ -22,7 +22,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-SAMPLE_CSV_PATH = Path(__file__).resolve().parent.parent / "sample_payroll.csv"
+SAMPLE_CSV_PATH = Path(__file__).resolve().parent / "sample_payroll.csv"
 
 
 @app.get("/api/health")
