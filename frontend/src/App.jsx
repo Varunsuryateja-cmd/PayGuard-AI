@@ -6,7 +6,7 @@ import PaymentTable from './components/PaymentTable';
 import PaymentModal from './components/PaymentModal';
 import ErrorAlert from './components/ErrorAlert';
 
-const BACKEND_URL = 'https://backend-six-zeta-mr4di9cauq.vercel.app/';
+const BACKEND_URL = 'https://backend-six-zeta-mr4di9cauq.vercel.app';
 
 export default function App() {
   const [auditData, setAuditData] = useState(null);
