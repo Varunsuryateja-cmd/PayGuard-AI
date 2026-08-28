@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #12161C;
+    color: #E6E9EE;
+  }
+  
+  h1, h2, h3, .font-serif {
+    font-family: 'Fraunces', 'Roboto Slab', Georgia, serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  }
+}
+
+/* Scrollbar matching dark ledger aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12161C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A3038;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A424D;
+}
+
+/* Ink-stamp signature slam animation */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(var(--stamp-rotation, 0deg));
+    filter: blur(1.2px);
+  }
+  60% {
+    opacity: 0.9;
+    transform: scale(0.96) rotate(var(--stamp-rotation, 0deg));
+    filter: blur(0.3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-rotation, 0deg));
+    filter: blur(0px);
+  }
+}
+
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-width: 1.5px;
+  border-style: solid;
+  border-radius: 2px;
+  transform: rotate(var(--stamp-rotation, 0deg));
+  transform-origin: center center;
+  animation: stamp-slam 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.stamp-safe {
+  color: #5DA67D;
+  border-color: #3F7859;
+  background-color: rgba(63, 120, 89, 0.12);
+}
+
+.stamp-review {
+  color: #DF6358;
+  border-color: #B8433A;
+  background-color: rgba(184, 67, 58, 0.14);
+}
+
+/* Subtle ledger dotted row divider */
+.table-ledger-row {
+  border-bottom: 1px dotted #2A3038;
+}
+
+.table-ledger-row:hover {
+  background-color: #1F2731;
+}
+
+/* Perforated ticket receipt edge effect */
+.border-perforated {
+  border-style: dashed;
+  border-color: #2A3038;
+}
