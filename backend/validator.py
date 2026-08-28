@@ -96,7 +96,7 @@ def audit_payroll_csv(csv_content: str, filename: str = "payroll.csv") -> AuditR
     parsed_rows: List[Dict[str, Any]] = []
     file_errors: List[str] = []
 
-    for idx, row in enumerate(reader, start=2):  # Start at row 2 (row 1 is header)
+    for idx, row in enumerate(reader, start=1):  # Start at row 2 (row 1 is header)
         # Skip completely empty rows
         if not any(val.strip() for val in row.values() if val):
             continue
